@@ -16,7 +16,7 @@
   </a>
 </p>
 
-<p align="center"><i>🎯 Currently focusing on: Security Operations (SOC), Threat Detection, Incident Response, and Holistic Application Security.</i></p>
+<p align="center"><i>Currently focusing on: Security Operations (SOC), Threat Detection, Incident Response, and Holistic Application Security.</i></p>
 
 ---
 
@@ -49,6 +49,7 @@ As a **Computer Engineer and SOC Analyst**, I focus on bridging the gap between 
 
 | Project | Core Stack | Description & Purpose |
 | :--- | :--- | :--- |
+| **[ZeroHour](https://fuatsimsek.github.io/zerohour/)** ⭐ | `Python` `GitHub Actions` `CISA KEV` `EPSS` | **Vulnerability Early Warning:** Watches the official CVE feed every 15 minutes, enriches each record with CISA KEV, SSVC and EPSS, finds public exploits (Exploit-DB, Metasploit, Nuclei, GitHub) and rates each PoC by confidence, then publishes bilingual (TR/EN) advisories with patch steps, an RSS feed and a JSON API for SIEM/SOAR. [Live site](https://fuatsimsek.github.io/zerohour/) · [Repo](https://github.com/fuatsimsek/zerohour) |
 | **[AppRay](https://github.com/fuatsimsek/appray)** ⭐ | `.NET 8` `Nuclei` `MobSF` `Docker` `Ollama` | **Mobile Security Platform:** End-to-end Android security pipeline — SAST (JADX + regex + MITRE CWE) → emulator-based dynamic analysis with mitmproxy traffic capture → DAST (custom Nuclei templates) → AI-assisted unified report. |
 | **[bagchat](https://github.com/fuatsimsek/bagchat)** | `ASP.NET Core` `React` `MongoDB` `Docker` `AD` | **Internal Communications:** Municipality internal messaging & announcement platform featuring Active Directory integration and a fully containerized architecture. |
 | **[Virtual Accounting Platform](https://github.com/fuatsimsek/virtual-accounting-platform)** | `Flask` `SQLAlchemy` `RBAC` | **B2B SaaS:** A comprehensive CRM and accounting platform managing client relations, appointments, and support tickets via custom Role-Based Access Control. |
