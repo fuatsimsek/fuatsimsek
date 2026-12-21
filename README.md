@@ -49,6 +49,7 @@ As a **Computer Engineer and SOC Analyst**, I focus on bridging the gap between 
 
 | Project | Core Stack | Description & Purpose |
 | :--- | :--- | :--- |
+| **[IP Recon](#ip-recon)** ⭐ 🔒 | `Python` `pywebview` `JavaScript` `Inno Setup` | **SOC CTI Console:** Bulk reputation lookups for IPs, CIDRs, domains, URLs and hashes across 7 threat-intel sources (VirusTotal, AbuseIPDB, OTX, ThreatFox, GreyNoise, Shodan, X-Force) in parallel. Turns results into ready-to-send customer notes from editable templates, manages per-customer blocklists with EDL/SOAR sync and suggests ASN-level blocks. Internal hostnames and private IPs never leave the machine. *Private repo* · [Screenshots](#ip-recon) |
 | **[ZeroHour](https://fuatsimsek.github.io/zerohour/)** ⭐ | `Python` `GitHub Actions` `CISA KEV` `EPSS` | **Vulnerability Early Warning:** Watches the official CVE feed every 15 minutes, enriches each record with CISA KEV, SSVC and EPSS, finds public exploits (Exploit-DB, Metasploit, Nuclei, GitHub) and rates each PoC by confidence, then publishes bilingual (TR/EN) advisories with patch steps, an RSS feed and a JSON API for SIEM/SOAR. [Live site](https://fuatsimsek.github.io/zerohour/) · [Repo](https://github.com/fuatsimsek/zerohour) |
 | **[AppRay](https://github.com/fuatsimsek/appray)** ⭐ | `.NET 8` `Nuclei` `MobSF` `Docker` `Ollama` | **Mobile Security Platform:** End-to-end Android security pipeline — SAST (JADX + regex + MITRE CWE) → emulator-based dynamic analysis with mitmproxy traffic capture → DAST (custom Nuclei templates) → AI-assisted unified report. |
 | **[bagchat](https://github.com/fuatsimsek/bagchat)** | `ASP.NET Core` `React` `MongoDB` `Docker` `AD` | **Internal Communications:** Municipality internal messaging & announcement platform featuring Active Directory integration and a fully containerized architecture. |
@@ -64,6 +65,32 @@ As a **Computer Engineer and SOC Analyst**, I focus on bridging the gap between 
     <img src="https://img.shields.io/badge/View_All_Repositories-→-black?style=for-the-badge" alt="View All Repos">
   </a>
 </p>
+
+<a id="ip-recon"></a>
+### 🛡️ Featured: IP Recon — SOC CTI Console <sub>(private repository)</sub>
+
+*Built for day-to-day SOC work: one paste, one keystroke, every source checked, the customer note ready to send.*
+
+<p align="center"><img src="assets/ip-recon/query-dark.png" alt="IP Recon query screen" width="92%"></p>
+
+- **7 sources, in parallel:** VirusTotal, AbuseIPDB, AlienVault OTX, ThreatFox, GreyNoise, Shodan InternetDB and IBM X-Force, each with its own rate limiter and retry; 24-hour cache to save API quota.
+- **Analyst-defined verdicts:** "malicious / not malicious" follows configurable thresholds; results are colour-coded with a per-IOC detail panel and raw JSON for evidence.
+- **Customer-ready output:** summary sentences from editable templates (`{subject}`, `{scores}`, `{findings}`…) with defanged IOCs (`evil[.]com`, `hxxps://`) so emails pass mail filters, table copy that pastes into Excel/Outlook, TR/EN output.
+- **Blocklists & EDL sync:** per-customer lists, timed blocks, scheduled sync from firewall EDL / SOAR URLs, 10-second undo; blocklisted IOCs are never queried or copied.
+- **ASN insight:** flags when many IPs come from one ASN and suggests blocking the ASN instead.
+- **OPSEC by design:** runs locally, no telemetry; `.local` / `.corp`-style names and private IPs are never sent out; lookups only, nothing is uploaded; API keys encrypted with Windows DPAPI.
+- **Easy rollout:** single Windows installer (TR/EN) with a terms-acceptance page — no Python required.
+
+<details>
+<summary><b>More screenshots</b></summary>
+<br>
+
+| Light theme | Blocklist & EDL sources | Message template editor |
+| :---: | :---: | :---: |
+| <img src="assets/ip-recon/query.png" alt="Light theme"> | <img src="assets/ip-recon/blocklist.png" alt="Blocklist"> | <img src="assets/ip-recon/messages.png" alt="Templates"> |
+
+<sub>Screenshots use sample data and fictional company names. The source code is kept in a private repository.</sub>
+</details>
 
 ---
 
